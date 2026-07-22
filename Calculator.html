@@ -1,0 +1,85 @@
+<html>
+<head>
+	<title>Calculator</title>
+</head>
+<body>
+	<h1>Calculator</h1>
+	<table border="1" cellspacing="0" cellpadding="5">
+		<tr>
+			<td colspan="4"><input type="text" disabled id="result"></td>
+			<td><input type="button" value="C" class="btn" onclick="clr()"></td>
+		</tr>
+		<tr>
+			<td><input type="button" value="7" class="btn" readonly onclick="display('7')"></td>
+			<td><input type="button" value="8" class="btn" readonly onclick="display('8')"></td>
+			<td><input type="button" value="9" class="btn" readonly onclick="display('9')"></td>
+			<td><input type="button" value="+" class="btn" readonly onclick="display('+')"></td>
+			<td><button><span onclick="square()">x<sup>2</sup></span></button></td>
+		</tr>
+		<tr>
+			<td><input type="button" value="6" class="btn" readonly onclick="display('6')"></td>
+			<td><input type="button" value="5" class="btn" readonly onclick="display('5')"></td>
+			<td><input type="button" value="4" class="btn" readonly onclick="display('4')"></td>
+			<td><input type="button" value="-" class="btn" readonly onclick="display('-')"></td>
+			<td><button><span onclick="cube()">x<sup>3</sup></span></button></td>
+		</tr>
+		<tr>
+			<td><input type="button" value="3" class="btn" readonly onclick="display('3')"></td>
+			<td><input type="button" value="2" class="btn" readonly onclick="display('2')"></td>
+			<td><input type="button" value="1" class="btn" readonly onclick="display('1')"></td>
+			<td><input type="button" value="*" class="btn" readonly onclick="display('*')"></td>
+			<td><input type="button" value="%" class="btn" readonly onclick="percentage('%')"></td>
+		</tr>
+		<tr>
+			<td><input type="button" value="." class="btn" readonly onclick="display('.')"></td>
+			<td><input type="button" value="0" class="btn" readonly onclick="display('0')"></td>
+			<td><input type="button" value="=" class="btn" readonly onclick="calculate()"></td>
+			<td><input type="button" value="/" class="btn" readonly onclick="display('/')"></td>
+			<td><input type="button" value="sqrt" class="btn" readonly onclick="squareRoot()"></td>
+		</tr>
+	</table>
+</body>
+
+<style>
+	table{
+		background-color: grey;
+		border: black;
+	}
+	
+</style>
+
+<script>
+	function display(val){
+		document.getElementById('result').value+=val;
+	}
+	function calculate(){
+		let x=document.getElementById("result").value;
+		let y=eval(x);
+		document.getElementById("result").value=y;
+	}
+	function square(){
+		let x=document.getElementById('result').value;
+		let sq=Math.pow(x,2);
+		document.getElementById("result").value=sq;
+	}
+	function cube(){
+		let x=document.getElementById('result').value;
+		let cu=Math.pow(x,3);
+		document.getElementById("result").value=cu;
+	}
+	function percentage(val){
+		let x=document.getElementById('result').value;
+		let per=x/100;
+		document.getElementById("result").value=per;
+	}
+
+	function squareRoot(){
+		let x=document.getElementById('result').value;
+		let sqrt=Math.sqrt(x);
+		document.getElementById("result").value=sqrt;
+	}
+	function clr(){
+		document.getElementById("result").value='';
+	}
+</script>
+</html>
